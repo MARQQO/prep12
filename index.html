@@ -754,7 +754,33 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm 14mm 12mm 14mm;
+        margin: 12mm 14mm 16mm 14mm;
+        @bottom-left {
+          content: "Prep12 · Class 12 Assam Notes";
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 8pt;
+          font-weight: 600;
+          color: #222222;
+          border-top: 0.75pt solid #222222;
+          padding-top: 2.5mm;
+          vertical-align: top;
+        }
+        @bottom-center {
+          content: "";
+          border-top: 0.75pt solid #222222;
+          padding-top: 2.5mm;
+          vertical-align: top;
+        }
+        @bottom-right {
+          content: "Page " counter(page) " of " counter(pages);
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 8pt;
+          font-weight: 600;
+          color: #444444;
+          border-top: 0.75pt solid #222222;
+          padding-top: 2.5mm;
+          vertical-align: top;
+        }
       }
       html, body {
         background: #FFFFFF !important;
@@ -764,7 +790,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .no-print, .liquid-backdrop, header, #settingsBackdrop, #settingsPanel, #modalOverlay, #toastContainer {
+      .no-print, .liquid-backdrop, header, #settingsBackdrop, #settingsPanel, #modalOverlay, #toastContainer, .print-footer {
         display: none !important;
       }
 
@@ -780,7 +806,7 @@
       .print-tr { display: table-row !important; }
       .print-td { display: table-cell !important; vertical-align: top !important; padding: 0 !important; }
       .print-header-space { height: 16mm !important; }
-      .print-footer-space { height: 15mm !important; }
+      .print-footer-space { height: 4mm !important; }
 
       .print-header {
         display: flex !important;
@@ -922,7 +948,6 @@
       </svg>
       <span>Prep12 · Class 12 Assam Notes</span>
     </div>
-    <span style="color: #555555;">Curated by Mursidul Mazumder · HS 2027</span>
   </div>
 
   <!-- Floating Apple Glass Top Bar -->
