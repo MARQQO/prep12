@@ -1,0 +1,140 @@
+name: GSC & SEO Automation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'robots.txt'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'google099ef531cadadbf9.html'
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seo-validate-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate GSC, SEO & PWA files
+        run: |
+          python3 - <<'EOF'
+          import json, re, os, xml.etree.ElementTree as ET
+
+          # 1. Google Search Console verification file
+          gsc_file = "google099ef531cadadbf9.html"
+          assert os.path.exists(gsc_file), f"Missing {gsc_file}"
+          gsc_text = open(gsc_file, encoding="utf-8").read().strip()
+          assert gsc_text == "google-site-verification: google099ef531cadadbf9.html", f"Unexpected {gsc_file}: {gsc_text!r}"
+          print("[OK] google099ef531cadadbf9.html verified")
+
+          # 2. robots.txt
+          robots = open("robots.txt", encoding="utf-8").read()
+          assert "Sitemap: https://marqqo.github.io/prep12/sitemap.xml" in robots
+          print("[OK] robots.txt verified")
+
+          # 3. sitemap.xml
+          ET.parse("sitemap.xml")
+          sm = open("sitemap.xml", encoding="utf-8").read()
+          assert "https://marqqo.github.io/prep12/" in sm
+          print("[OK] sitemap.xml valid XML")
+
+          # 4. manifest.webmanifest & icons
+          man = json.load(open("manifest.webmanifest", encoding="utf-8"))
+          for ic in man.get("icons", []):
+              p = ic["src"].lstrip("./")
+              assert os.path.exists(p), f"Missing icon: {p}"
+          assert os.path.exists("apple-touch-icon.png")
+          print("[OK] manifest.webmanifest & icons verified")
+
+          # 5. index.html SEO tags & JSON-LD
+          html = open("index.html", encoding="utf-8").read()
+          assert '<link rel="canonical" href="https://marqqo.github.io/prep12/"' in html
+          assert 'rel="manifest" href="./manifest.webmanifest"' in html
+          m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+          assert m, "Missing JSON-LD structured data"
+          ld = json.loads(m.group(1).strip())
+          types = {item.get("@type") for item in ld.get("@graph", [])}
+          assert {"WebSite", "Course", "ItemList"}.issubset(types), f"Missing schema types: {types}"
+          print("[OK] index.html SEO meta & JSON-LD verified:", sorted(types))
+          EOF
+          node --check sw.js
+          echo "[OK] sw.js syntax verified"
+
+      - name: Update sitemap.xml lastmod if needed
+        if: github.event_name == 'push'
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          python3 - <<EOF
+          import re
+          p = "sitemap.xml"
+          s = open(p, encoding="utf-8").read()
+          ns = re.sub(r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>", "<lastmod>${TODAY}</lastmod>", s)
+          if ns != s:
+              open(p, "w", encoding="utf-8").write(ns)
+              print("Updated lastmod to ${TODAY}")
+          else:
+              print("lastmod already ${TODAY}")
+          EOF
+          if [ -n "$(git status --porcelain sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml
+            git commit -m "chore(seo): update sitemap lastmod to ${TODAY} [skip ci]"
+            git push origin main
+          fi
+
+      - name: Auto-submit sitemap to Google Search Console API (if secret configured)
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL || 'https://marqqo.github.io/prep12/' }}
+          SITEMAP_URL: https://marqqo.github.io/prep12/sitemap.xml
+        run: |
+          if [ -z "${GSC_SERVICE_ACCOUNT_JSON}" ]; then
+            echo "GSC_SERVICE_ACCOUNT_JSON secret not configured yet — skipping API submission."
+            echo "To enable 100% automatic sitemap submission on every push, add secret GSC_SERVICE_ACCOUNT_JSON in repo Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          pip install --quiet google-api-python-client google-auth
+          python3 - <<'EOF'
+          import json, os
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+
+          info = json.loads(os.environ["GSC_SERVICE_ACCOUNT_JSON"])
+          site_url = os.environ["GSC_SITE_URL"]
+          sitemap_url = os.environ["SITEMAP_URL"]
+
+          creds = service_account.Credentials.from_service_account_info(
+              info,
+              scopes=["https://www.googleapis.com/auth/webmasters"]
+          )
+          service = build("searchconsole", "v1", credentials=creds)
+          service.sitemaps().submit(siteUrl=site_url, feedpath=sitemap_url).execute()
+          print(f"[OK] Submitted {sitemap_url} to Google Search Console for {site_url}")
+          EOF
+
+      - name: Check live GitHub Pages SEO endpoints
+        run: |
+          for u in \
+            "https://marqqo.github.io/prep12/" \
+            "https://marqqo.github.io/prep12/google099ef531cadadbf9.html" \
+            "https://marqqo.github.io/prep12/sitemap.xml" \
+            "https://marqqo.github.io/prep12/robots.txt" \
+            "https://marqqo.github.io/prep12/manifest.webmanifest" \
+            "https://marqqo.github.io/prep12/sw.js"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$u")
+            echo "$code  $u"
+          done
