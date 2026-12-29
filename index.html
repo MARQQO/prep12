@@ -1169,6 +1169,188 @@
   </style>
 </head>
 <body>
+  <!-- Prep12 Cinematic App Entering Splash -->
+  <style>
+    @media print { #prep12-splash { display: none !important; } }
+    #prep12-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 166, 90, 0.16), transparent 46%),
+        radial-gradient(circle at 20% 80%, rgba(56, 114, 214, 0.14), transparent 50%),
+        #0B1120;
+      color: #F3EDD7;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+      overflow: hidden;
+    }
+    #prep12-splash.is-leaving {
+      opacity: 0;
+      transform: scale(1.06);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .p12-sp-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      animation: p12LogoPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .p12-sp-ring::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 30px;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(212, 166, 90, 0.65) 90deg, transparent 180deg, rgba(243, 237, 215, 0.25) 270deg, transparent 360deg);
+      animation: p12Spin 2.6s linear infinite;
+      opacity: 0.7;
+      filter: blur(6px);
+    }
+    .p12-sp-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #17233B, #0B1120);
+      border: 1px solid rgba(243, 237, 215, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p12-sp-m {
+      fill: #F3EDD7;
+      opacity: 0;
+      transform-origin: center;
+      animation: p12DrawFade 0.65s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .p12-sp-dot {
+      fill: #D4A65A;
+      transform-origin: 51.5px 47.5px;
+      transform: scale(0);
+      animation: p12DotPop 0.45s 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .p12-sp-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      color: #F3EDD7;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: p12TextSettle 0.7s 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .p12-sp-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(212, 166, 90, 0.9);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: p12RiseIn 0.6s 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .p12-sp-track {
+      margin-top: 26px;
+      width: 150px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(243, 237, 215, 0.14);
+      overflow: hidden;
+      opacity: 0;
+      animation: p12RiseIn 0.4s 0.35s ease forwards;
+    }
+    .p12-sp-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D4A65A, #F3EDD7, #D4A65A);
+      box-shadow: 0 0 12px rgba(212, 166, 90, 0.8);
+      animation: p12LoadBar 1.15s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes p12LogoPop {
+      from { opacity: 0; transform: scale(0.72) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes p12Spin { to { transform: rotate(360deg); } }
+    @keyframes p12DrawFade {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes p12DotPop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+    @keyframes p12TextSettle {
+      from { opacity: 0; letter-spacing: 0.42em; transform: translateY(10px); }
+      to { opacity: 1; letter-spacing: 0.24em; transform: translateY(0); }
+    }
+    @keyframes p12RiseIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes p12LoadBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    /* Smooth app entrance & route transition */
+    @keyframes p12AppReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    body.p12-entered main {
+      animation: p12AppReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #prep12-splash, .p12-sp-ring::before, .p12-sp-m, .p12-sp-dot, .p12-sp-title, .p12-sp-sub, .p12-sp-fill, body.p12-entered main {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <div id="prep12-splash" class="no-print" aria-hidden="true">
+    <div class="p12-sp-ring">
+      <div class="p12-sp-box">
+        <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+          <path class="p12-sp-m" d="M13 47V17h7.6l11.4 17.6L43.4 17H51v30h-6.8V28.6L34.4 43.4h-4.8L19.8 28.6V47H13z"/>
+          <circle class="p12-sp-dot" cx="51.5" cy="47.5" r="3.6"/>
+        </svg>
+      </div>
+    </div>
+    <div class="p12-sp-title">PREP12</div>
+    <div class="p12-sp-sub">Class 12 Assam · HS 2027</div>
+    <div class="p12-sp-track"><div class="p12-sp-fill"></div></div>
+  </div>
+  <script>
+    (function () {
+      var s = document.getElementById('prep12-splash');
+      if (!s) return;
+      function dismiss() {
+        if (s.dataset.done) return;
+        s.dataset.done = '1';
+        document.body.classList.add('p12-entered');
+        s.classList.add('is-leaving');
+        setTimeout(function () { s.remove(); }, 680);
+      }
+      if (document.readyState === 'complete') {
+        setTimeout(dismiss, 1300);
+      } else {
+        window.addEventListener('load', function () { setTimeout(dismiss, 1150); });
+        setTimeout(dismiss, 2200);
+      }
+    })();
+  </script>
+
   <!-- Drifting Liquid Aurora Backdrop -->
   <div class="liquid-backdrop no-print" aria-hidden="true">
     <div class="liquid-orb orb-1"></div>
@@ -1224,11 +1406,11 @@
 
       <!-- Right: Download PDF (in reader) + Settings (ONLY on First Page) -->
       <div class="flex items-center gap-2">
-        <button id="headerPrintBtn" type="button" title="Watch a full MARQQO video to unlock PDF download"
+        <button id="headerPrintBtn" type="button" title="Watch 60s of MARQQO videos to unlock PDF download"
                 class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white transition-all hover:opacity-92 active:scale-95"
                 style="background: var(--accent);">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-          <span>Unlock PDF</span>
+          <span>Unlock PDF · 60s</span>
         </button>
 
         <button id="installAppBtn" type="button" title="Install Prep12 App"
@@ -2347,7 +2529,7 @@
               window.print();
               setTimeout(() => {
                 if (btn) {
-                  btn.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Unlock PDF</span>';
+                  btn.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Unlock PDF · 60s</span>';
                   refreshIcons();
                 }
               }, 800);
@@ -2355,10 +2537,10 @@
           },
           () => {
             const t = document.createElement('div');
-            t.textContent = 'PDF locked — watch the full MARQQO video to unlock download.';
-            t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100001;background:rgba(15,18,28,0.94);color:#fff;font-size:12.5px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,59,48,0.45);box-shadow:0 12px 32px rgba(0,0,0,0.4);backdrop-filter:blur(10px);';
+            t.textContent = 'PDF locked — watch 60s of MARQQO videos to unlock download.';
+            t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100001;background:rgba(15,18,28,0.94);color:#fff;font-size:12.5px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,59,48,0.45);box-shadow:0 12px 32px rgba(0,0,0,0.4);backdrop-filter:blur(10px);animation:mqToastPop 0.3s cubic-bezier(0.16,1,0.3,1);';
             document.body.appendChild(t);
-            setTimeout(() => t.remove(), 3000);
+            setTimeout(() => t.remove(), 3200);
           }
         );
       }
@@ -2427,35 +2609,94 @@
     syncFromHash();
   </script>
 
-<!-- MARQQO YouTube Rewarded Ad Widget (Enhanced Cinema UI) -->
+<!-- MARQQO YouTube 60s Multi-Video Rewarded Ad Widget (Cinema Edition) -->
 <style>
   @media print { #marqqo-ad-overlay { display: none !important; } }
+  @keyframes mqToastPop {
+    from { opacity: 0; transform: translate(-50%, 14px) scale(0.95); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+  @keyframes mqBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes mqStageIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.9); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  @keyframes mqHudDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes mqHudUp {
+    from { opacity: 0; transform: translate(-50%, 18px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  @keyframes mqAuraSpin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes mqPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.45; }
+  }
+  @keyframes mqShimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(220%); }
+  }
+  @keyframes mqSwapFlash {
+    0% { opacity: 0; transform: scale(0.92); }
+    18% { opacity: 1; transform: scale(1); }
+    82% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.04); }
+  }
+  @keyframes mqUnlockPop {
+    0% { opacity: 0; transform: scale(0.5); }
+    65% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes mqCheckDraw {
+    from { stroke-dashoffset: 60; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes mqRingBurst {
+    0% { opacity: 0.9; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(2.1); }
+  }
+  @keyframes mqCardPop {
+    from { opacity: 0; transform: scale(0.88) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes mqFloat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -53%) scale(1.03); }
+  }
+
   #marqqo-ad-overlay {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 99999;
     background:
-      radial-gradient(circle at 50% 18%, rgba(255, 59, 48, 0.22), transparent 46%),
-      radial-gradient(circle at 50% 85%, rgba(255, 107, 74, 0.12), transparent 48%),
-      rgba(5, 7, 13, 0.96);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+      radial-gradient(circle at 50% 15%, rgba(255, 59, 48, 0.25), transparent 44%),
+      radial-gradient(circle at 18% 82%, rgba(212, 166, 90, 0.16), transparent 46%),
+      radial-gradient(circle at 82% 85%, rgba(255, 94, 58, 0.16), transparent 44%),
+      rgba(5, 7, 13, 0.965);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     color: #fff;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 68px 16px 86px;
+    padding: 72px 16px 92px;
     box-sizing: border-box;
-    animation: mqFadeIn 0.28s ease-out;
+    overflow: hidden;
   }
-  #marqqo-ad-overlay.is-open { display: flex; }
-  @keyframes mqFadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes mqPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.55; }
+  #marqqo-ad-overlay.is-open {
+    display: flex;
+    animation: mqBackdropIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
   .mq-top-hud {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -2463,8 +2704,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding: 14px 18px;
-    background: linear-gradient(180deg, rgba(5, 7, 13, 0.88), transparent);
+    background: linear-gradient(180deg, rgba(5, 7, 13, 0.9), transparent);
+    animation: mqHudDown 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .mq-brand-pill {
     display: inline-flex;
@@ -2474,34 +2717,84 @@
     color: #fff;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     padding: 6px 12px;
     border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(255, 42, 31, 0.35);
+    box-shadow: 0 6px 20px rgba(255, 42, 31, 0.42);
+    flex-shrink: 0;
   }
   .mq-live-dot {
     width: 6px; height: 6px;
     border-radius: 50%;
     background: #fff;
-    animation: mqPulse 1.5s ease-in-out infinite;
+    animation: mqPulseDot 1.3s ease-in-out infinite;
   }
-  #marqqo-ad-status {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(12px);
-    color: #f4f6fb;
+  .mq-ring-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    padding: 3px 12px 3px 5px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    padding: 6px 13px;
+    color: #f6f7fb;
+    white-space: nowrap;
+  }
+  .mq-ring-wrap {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .mq-ring-svg {
+    width: 26px;
+    height: 26px;
+    transform: rotate(-90deg);
+  }
+  .mq-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 3;
+  }
+  .mq-ring-fg {
+    fill: none;
+    stroke: url(#mqRingGrad);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 69.115;
+    stroke-dashoffset: 69.115;
+    transition: stroke-dashoffset 0.25s linear;
+  }
+  .mq-ring-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  #marqqo-ad-vcount {
+    background: rgba(212, 166, 90, 0.18);
+    border: 1px solid rgba(212, 166, 90, 0.42);
+    color: #F3EDD7;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
     border-radius: 999px;
     white-space: nowrap;
   }
   .mq-hud-btn {
-    width: 36px; height: 36px;
+    width: 38px; height: 38px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     background: rgba(255, 255, 255, 0.09);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
     color: #fff;
     font-size: 15px;
     font-weight: 700;
@@ -2509,26 +2802,57 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.15s ease, background 0.15s ease;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease;
   }
-  .mq-hud-btn:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.05); }
-  .mq-hud-btn:active { transform: scale(0.95); }
-  .mq-stage {
+  .mq-hud-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.35); transform: scale(1.08); }
+  .mq-hud-btn:active { transform: scale(0.92); }
+
+  /* Cinema Stage with Rotating Ambient Aura */
+  .mq-stage-shell {
     position: relative;
     width: 100%;
     max-width: 960px;
+    padding: 2px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    animation: mqStageIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .mq-stage-shell::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 24px;
+    background: conic-gradient(from 0deg, rgba(255, 42, 31, 0.72), transparent 28%, rgba(212, 166, 90, 0.68) 52%, transparent 78%, rgba(255, 94, 58, 0.7));
+    filter: blur(14px);
+    opacity: 0.45;
+    animation: mqAuraSpin 8s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .mq-stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: calc(100vh - 170px);
+    max-height: calc(100vh - 180px);
     border-radius: 20px;
     overflow: hidden;
     background: #000;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 59, 48, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .mq-stage.is-swapping {
+    opacity: 0.35;
+    transform: scale(0.985);
   }
   @media (max-width: 640px) {
-    #marqqo-ad-overlay { padding: 62px 10px 84px; }
-    .mq-stage { border-radius: 14px; aspect-ratio: 9 / 14; max-height: calc(100vh - 156px); }
-    #marqqo-ad-status { font-size: 11px; padding: 5px 10px; }
+    #marqqo-ad-overlay { padding: 66px 10px 88px; }
+    .mq-stage-shell { border-radius: 16px; }
+    .mq-stage-shell::before { border-radius: 18px; }
+    .mq-stage { border-radius: 14px; aspect-ratio: 9 / 14; max-height: calc(100vh - 166px); }
+    #marqqo-ad-vcount { display: none; }
+    .mq-ring-pill { font-size: 11px; padding-right: 10px; }
   }
   #marqqo-yt-player, #marqqo-yt-player iframe {
     position: absolute;
@@ -2549,16 +2873,92 @@
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     z-index: 25;
-    background: linear-gradient(135deg, #ff2a1f, #ff5e3a);
+    background: linear-gradient(135deg, #ff2a1f, #ff6b4a);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.42);
     border-radius: 999px;
-    padding: 13px 26px;
+    padding: 14px 28px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    box-shadow: 0 14px 36px rgba(255, 42, 31, 0.45);
+    box-shadow: 0 16px 40px rgba(255, 42, 31, 0.55);
+    animation: mqFloat 2s ease-in-out infinite;
   }
+  #marqqo-next-banner {
+    display: none;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 26;
+    background: rgba(11, 17, 32, 0.9);
+    border: 1px solid rgba(212, 166, 90, 0.55);
+    backdrop-filter: blur(14px);
+    color: #F3EDD7;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+  }
+  #marqqo-next-banner.is-show {
+    display: block;
+    animation: mqSwapFlash 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Celebration Unlock Burst */
+  #marqqo-unlock-burst {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 28;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.25), rgba(5, 7, 13, 0.88) 70%);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  #marqqo-unlock-burst.is-show {
+    display: flex;
+    animation: mqBackdropIn 0.25s ease both;
+  }
+  .mq-unlock-circle {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #34d399);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 48px rgba(16, 185, 129, 0.55);
+    animation: mqUnlockPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .mq-unlock-circle::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid #34d399;
+    animation: mqRingBurst 0.9s ease-out infinite;
+  }
+  .mq-unlock-check {
+    width: 38px;
+    height: 38px;
+    stroke: #fff;
+    stroke-width: 4;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: mqCheckDraw 0.45s 0.18s ease forwards;
+  }
+
+  /* Bottom HUD */
   .mq-bottom-hud {
     position: fixed;
     left: 50%;
@@ -2567,37 +2967,57 @@
     z-index: 30;
     width: calc(100% - 32px);
     max-width: 960px;
+    animation: mqHudUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .mq-meta-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     font-size: 11.5px;
-    color: rgba(244, 246, 251, 0.78);
+    color: rgba(244, 246, 251, 0.85);
     font-weight: 600;
   }
+  #marqqo-ad-pct {
+    font-variant-numeric: tabular-nums;
+    color: #F3EDD7;
+    font-weight: 800;
+  }
   .mq-bar-track {
-    height: 6px;
+    position: relative;
+    height: 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.14);
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   #marqqo-ad-bar {
+    position: relative;
     height: 100%;
     width: 0%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #ff2a1f, #ff6b4a);
-    box-shadow: 0 0 14px rgba(255, 59, 48, 0.75);
-    transition: width 0.3s linear;
+    background: linear-gradient(90deg, #ff2a1f, #ff6b4a, #D4A65A);
+    box-shadow: 0 0 18px rgba(255, 94, 58, 0.8);
+    transition: width 0.25s linear;
+    overflow: hidden;
   }
+  #marqqo-ad-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: mqShimmer 1.8s linear infinite;
+  }
+
+  /* Confirm Modal */
   #marqqo-confirm-box {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: rgba(0, 0, 0, 0.62);
-    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(10px);
     align-items: center;
     justify-content: center;
     padding: 16px;
@@ -2605,21 +3025,41 @@
   #marqqo-confirm-box.is-open { display: flex; }
   .mq-confirm-card {
     width: 100%;
-    max-width: 340px;
-    background: rgba(18, 22, 34, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 20px;
-    padding: 20px;
+    max-width: 350px;
+    background: rgba(16, 20, 34, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    padding: 22px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    animation: mqCardPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
 </style>
 
-<div id="marqqo-ad-overlay" role="dialog" aria-modal="true" aria-label="MARQQO Video Unlock">
+<div id="marqqo-ad-overlay" role="dialog" aria-modal="true" aria-label="MARQQO 60s Video Unlock">
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="mqRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff2a1f"/>
+        <stop offset="100%" stop-color="#D4A65A"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
   <div class="mq-top-hud">
     <div style="display:flex;gap:8px;align-items:center;min-width:0;">
       <span class="mq-brand-pill"><span class="mq-live-dot"></span>MARQQO</span>
-      <span id="marqqo-ad-status">Loading video...</span>
+      <span class="mq-ring-pill">
+        <span class="mq-ring-wrap">
+          <svg class="mq-ring-svg" viewBox="0 0 28 28">
+            <circle class="mq-ring-bg" cx="14" cy="14" r="11"/>
+            <circle id="marqqo-ring-fg" class="mq-ring-fg" cx="14" cy="14" r="11"/>
+          </svg>
+          <span id="marqqo-ring-num" class="mq-ring-num">60</span>
+        </span>
+        <span id="marqqo-ad-status">Loading video...</span>
+      </span>
+      <span id="marqqo-ad-vcount">Video 1</span>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
       <button id="marqqo-ad-mute" type="button" class="mq-hud-btn" title="Mute / Unmute" aria-label="Toggle sound">🔊</button>
@@ -2627,16 +3067,26 @@
     </div>
   </div>
 
-  <div class="mq-stage">
-    <div id="marqqo-yt-player"></div>
-    <div id="marqqo-ad-shield"></div>
-    <button id="marqqo-ad-tapplay" type="button">▶ Play Video</button>
+  <div class="mq-stage-shell">
+    <div id="marqqo-stage" class="mq-stage">
+      <div id="marqqo-yt-player"></div>
+      <div id="marqqo-ad-shield"></div>
+      <button id="marqqo-ad-tapplay" type="button">▶ Tap to Play</button>
+      <div id="marqqo-next-banner">Next MARQQO video loading...</div>
+      <div id="marqqo-unlock-burst">
+        <div class="mq-unlock-circle">
+          <svg class="mq-unlock-check" viewBox="0 0 40 40"><path d="M9 21 L17 29 L32 12"/></svg>
+        </div>
+        <div style="font-size:19px;font-weight:800;letter-spacing:0.02em;color:#ecfdf5;">PDF Unlocked!</div>
+        <div style="font-size:12.5px;color:rgba(236,253,245,0.82);">Opening download sheet...</div>
+      </div>
+    </div>
   </div>
 
   <div class="mq-bottom-hud">
     <div class="mq-meta-row">
-      <span>Watch full video to unlock your chapter PDF</span>
-      <span id="marqqo-ad-pct">0%</span>
+      <span id="marqqo-ad-sub">Watch 60s of MARQQO videos to unlock this chapter PDF</span>
+      <span id="marqqo-ad-pct">0s / 60s · 0%</span>
     </div>
     <div class="mq-bar-track">
       <div id="marqqo-ad-bar"></div>
@@ -2645,13 +3095,13 @@
 
   <div id="marqqo-confirm-box">
     <div class="mq-confirm-card">
-      <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Close before unlocking?</div>
-      <div style="font-size:12.5px;color:rgba(244,246,251,0.72);margin-bottom:16px;line-height:1.45;">
-        You need to watch the full MARQQO video to unlock PDF download.
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;color:#F3EDD7;">Close before 60 seconds?</div>
+      <div id="marqqo-confirm-msg" style="font-size:12.5px;color:rgba(244,246,251,0.75);margin-bottom:18px;line-height:1.5;">
+        Keep watching MARQQO videos to unlock PDF download for this chapter.
       </div>
       <div style="display:flex;gap:10px;justify-content:center;">
-        <button id="marqqo-confirm-stay" type="button" style="flex:1;padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#ff2a1f,#ff5e3a);color:#fff;font-size:13px;font-weight:700;cursor:pointer;">Keep Watching</button>
-        <button id="marqqo-confirm-leave" type="button" style="flex:1;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Close</button>
+        <button id="marqqo-confirm-stay" type="button" style="flex:1;padding:11px 14px;border-radius:14px;border:0;background:linear-gradient(135deg,#ff2a1f,#ff6b4a);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(255,42,31,0.35);">Keep Watching</button>
+        <button id="marqqo-confirm-leave" type="button" style="flex:1;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Close</button>
       </div>
     </div>
   </div>
@@ -2659,6 +3109,9 @@
 
 <script>
 window.MarqqoAd = (function () {
+  const REQUIRED_SECONDS = 60;
+  const REQUIRED_MS = REQUIRED_SECONDS * 1000;
+  const RING_CIRC = 2 * Math.PI * 11; // r=11 -> 69.115
   const UPLOADS_PLAYLIST_ID = "UUCkFttWAgRHHY9k0N6XB9JQ";
   const FALLBACK_VIDEOS = [
     "qRZSZse-zzo", "LDQOxQJu8io", "UrzLLLBG5oQ",
@@ -2668,7 +3121,10 @@ window.MarqqoAd = (function () {
   const MAX_HISTORY = 12;
 
   let player = null, timer = null, stallTimer = null, apiLoaded = false;
-  let onRewardCb = null, onCancelCb = null, rewarded = false, lastProgressAt = 0, isMuted = false;
+  let onRewardCb = null, onCancelCb = null, rewarded = false, isMuted = false;
+  let watchedMs = 0, lastTickAt = 0, lastProgressAt = 0;
+  let videoIndex = 1, usedFallbackIds = [], triedPlaylist = false, swapCount = 0;
+  let failedInRow = 0;
 
   const $ = (id) => document.getElementById(id);
 
@@ -2684,12 +3140,16 @@ window.MarqqoAd = (function () {
     } catch {}
   }
 
-  function pickFallback(exclude = []) {
+  function pickFallback() {
     const hist = getHistory();
-    let pool = FALLBACK_VIDEOS.filter((id) => !exclude.includes(id) && !hist.includes(id));
-    if (!pool.length) pool = FALLBACK_VIDEOS.filter((id) => !exclude.includes(id));
-    if (!pool.length) pool = FALLBACK_VIDEOS;
+    let pool = FALLBACK_VIDEOS.filter((id) => !usedFallbackIds.includes(id) && !hist.includes(id));
+    if (!pool.length) pool = FALLBACK_VIDEOS.filter((id) => !usedFallbackIds.includes(id));
+    if (!pool.length) {
+      usedFallbackIds = [];
+      pool = FALLBACK_VIDEOS.slice();
+    }
     const chosen = pool[Math.floor(Math.random() * pool.length)];
+    usedFallbackIds.push(chosen);
     pushHistory(chosen);
     return chosen;
   }
@@ -2711,19 +3171,54 @@ window.MarqqoAd = (function () {
     if (btn) btn.textContent = isMuted ? "🔇" : "🔊";
   }
 
-  function cleanup() {
+  function updateHUD(statusOverride) {
+    const clampedMs = Math.min(REQUIRED_MS, Math.max(0, watchedMs));
+    const ratio = clampedMs / REQUIRED_MS;
+    const pct = Math.min(100, Math.round(ratio * 100));
+    const watchedSec = Math.floor(clampedMs / 1000);
+    const remSec = Math.max(0, Math.ceil((REQUIRED_MS - clampedMs) / 1000));
+
+    $("marqqo-ad-bar").style.width = `${ratio * 100}%`;
+    $("marqqo-ad-pct").textContent = `${watchedSec}s / ${REQUIRED_SECONDS}s · ${pct}%`;
+    $("marqqo-ring-num").textContent = String(remSec);
+    $("marqqo-ring-fg").style.strokeDashoffset = String(RING_CIRC * (1 - ratio));
+    $("marqqo-ad-vcount").textContent = `Video ${videoIndex}`;
+
+    if (statusOverride) {
+      $("marqqo-ad-status").textContent = statusOverride;
+    } else if (remSec > 0) {
+      $("marqqo-ad-status").textContent = `Unlocking in ${remSec}s`;
+    } else {
+      $("marqqo-ad-status").textContent = "Unlocked!";
+    }
+  }
+
+  function showSwapBanner(text) {
+    const el = $("marqqo-next-banner");
+    const stage = $("marqqo-stage");
+    if (stage) stage.classList.add("is-swapping");
+    if (el) {
+      el.textContent = text;
+      el.classList.remove("is-show");
+      void el.offsetWidth;
+      el.classList.add("is-show");
+    }
+    setTimeout(() => {
+      if (stage) stage.classList.remove("is-swapping");
+    }, 450);
+  }
+
+  function clearTimers() {
     clearInterval(timer);
     clearInterval(stallTimer);
     timer = stallTimer = null;
+  }
+
+  function destroyPlayer() {
+    clearTimers();
     try { if (player && player.destroy) player.destroy(); } catch {}
     player = null;
-    $("marqqo-confirm-box").classList.remove("is-open");
-    $("marqqo-ad-overlay").classList.remove("is-open");
-    $("marqqo-ad-bar").style.width = "0%";
-    $("marqqo-ad-pct").textContent = "0%";
-    $("marqqo-ad-tapplay").style.display = "none";
-    $("marqqo-ad-status").textContent = "Loading video...";
-    const stage = document.querySelector("#marqqo-ad-overlay .mq-stage");
+    const stage = $("marqqo-stage");
     const oldHost = $("marqqo-yt-player");
     if (oldHost) oldHost.remove();
     if (stage) {
@@ -2731,6 +3226,19 @@ window.MarqqoAd = (function () {
       fresh.id = "marqqo-yt-player";
       stage.prepend(fresh);
     }
+  }
+
+  function cleanup() {
+    destroyPlayer();
+    $("marqqo-confirm-box").classList.remove("is-open");
+    $("marqqo-unlock-burst").classList.remove("is-show");
+    $("marqqo-next-banner").classList.remove("is-show");
+    $("marqqo-ad-overlay").classList.remove("is-open");
+    $("marqqo-ad-tapplay").style.display = "none";
+    watchedMs = 0;
+    videoIndex = 1;
+    failedInRow = 0;
+    updateHUD("Loading video...");
     document.body.style.overflow = "";
   }
 
@@ -2739,6 +3247,77 @@ window.MarqqoAd = (function () {
     onRewardCb = onCancelCb = null;
     cleanup();
     if (cb) cb();
+  }
+
+  function triggerUnlockCelebration() {
+    if (rewarded) return;
+    rewarded = true;
+    watchedMs = REQUIRED_MS;
+    clearTimers();
+    updateHUD("Unlocked!");
+    $("marqqo-ad-sub").textContent = "60 seconds completed — opening PDF download!";
+    $("marqqo-unlock-burst").classList.add("is-show");
+    setTimeout(() => finish(true), 1250);
+  }
+
+  function playNextVideo(isErrorFallback) {
+    if (rewarded) return;
+    const remSec = Math.max(1, Math.ceil((REQUIRED_MS - watchedMs) / 1000));
+    if (!isErrorFallback) {
+      videoIndex += 1;
+      showSwapBanner(`Next video (${videoIndex}) · ${remSec}s left to unlock`);
+    } else {
+      failedInRow += 1;
+      if (failedInRow > FALLBACK_VIDEOS.length + 2) {
+        finish(false);
+        return;
+      }
+      showSwapBanner(`Loading backup video · ${remSec}s left`);
+    }
+
+    destroyPlayer();
+    swapCount += 1;
+    // Prefer alternating fallback videos so shorts seamlessly keep playing until 60s
+    const nextId = pickFallback();
+    setTimeout(() => {
+      if (!rewarded && onRewardCb) startPlayer(nextId);
+    }, 260);
+  }
+
+  function startWatchTimer() {
+    clearTimers();
+    lastTickAt = Date.now();
+    lastProgressAt = Date.now();
+
+    timer = setInterval(() => {
+      if (rewarded) return;
+      const now = Date.now();
+      const delta = Math.min(800, Math.max(0, now - lastTickAt));
+      lastTickAt = now;
+
+      let st = -1;
+      try { st = player && player.getPlayerState ? player.getPlayerState() : -1; } catch {}
+
+      // ONLY count real active playback while page is visible
+      if (st === 1 && !document.hidden) {
+        lastProgressAt = now;
+        failedInRow = 0;
+        watchedMs += delta;
+        if (watchedMs >= REQUIRED_MS) {
+          triggerUnlockCelebration();
+          return;
+        }
+        updateHUD();
+      } else if (st === 3) {
+        updateHUD("Buffering...");
+      }
+    }, 200);
+
+    stallTimer = setInterval(() => {
+      if (!rewarded && Date.now() - lastProgressAt > 12000) {
+        playNextVideo(true);
+      }
+    }, 1500);
   }
 
   function startPlayer(useFallbackId) {
@@ -2760,8 +3339,12 @@ window.MarqqoAd = (function () {
       events: {
         onReady: (e) => {
           lastProgressAt = Date.now();
-          isMuted = false;
-          syncMuteIcon();
+          if (swapCount === 0) {
+            isMuted = false;
+            syncMuteIcon();
+          } else if (isMuted) {
+            try { e.target.mute(); } catch {}
+          }
           try {
             if (!useFallbackId) {
               e.target.playVideoAt(Math.floor(Math.random() * 20));
@@ -2769,71 +3352,54 @@ window.MarqqoAd = (function () {
             e.target.playVideo();
           } catch {}
 
+          // Autoplay fallback (muted autoplay -> tap-to-play)
           setTimeout(() => {
             try {
               const st = player && player.getPlayerState && player.getPlayerState();
-              if (st !== 1 && st !== 3) {
+              if (st !== 1 && st !== 3 && !rewarded) {
                 player.mute();
                 isMuted = true;
                 syncMuteIcon();
                 player.playVideo();
                 setTimeout(() => {
                   const st2 = player && player.getPlayerState && player.getPlayerState();
-                  if (st2 !== 1 && st2 !== 3) {
+                  if (st2 !== 1 && st2 !== 3 && !rewarded) {
                     $("marqqo-ad-tapplay").style.display = "block";
-                    $("marqqo-ad-status").textContent = "Tap Play to start";
+                    updateHUD("Tap Play to continue");
                   }
                 }, 1300);
               }
             } catch {}
-          }, 1600);
-
-          timer = setInterval(() => {
-            try {
-              const d = player.getDuration();
-              const c = player.getCurrentTime();
-              if (d > 0) {
-                lastProgressAt = Date.now();
-                const rem = Math.max(0, Math.ceil(d - c));
-                const pct = Math.min(100, Math.round((c / d) * 100));
-                $("marqqo-ad-status").textContent = rem > 0 ? `Unlocking PDF in ${rem}s` : "Almost done...";
-                $("marqqo-ad-bar").style.width = `${Math.min(100, (c / d) * 100)}%`;
-                $("marqqo-ad-pct").textContent = `${pct}%`;
-              }
-            } catch {}
-          }, 300);
-
-          stallTimer = setInterval(() => {
-            if (!rewarded && Date.now() - lastProgressAt > 12000) {
-              clearInterval(timer);
-              clearInterval(stallTimer);
-              try { if (player && player.destroy) player.destroy(); } catch {}
-              startPlayer(pickFallback());
-            }
           }, 1500);
+
+          startWatchTimer();
         },
         onStateChange: (e) => {
           if (e.data === window.YT.PlayerState.PLAYING) {
             lastProgressAt = Date.now();
+            lastTickAt = Date.now();
             $("marqqo-ad-tapplay").style.display = "none";
+            updateHUD();
           } else if (e.data === window.YT.PlayerState.BUFFERING) {
-            $("marqqo-ad-status").textContent = "Buffering...";
+            updateHUD("Buffering...");
+          } else if (e.data === window.YT.PlayerState.PAUSED && !rewarded) {
+            updateHUD("Paused · Tap to resume");
+            $("marqqo-ad-tapplay").style.display = "block";
           } else if (e.data === window.YT.PlayerState.ENDED && !rewarded) {
-            rewarded = true;
-            $("marqqo-ad-bar").style.width = "100%";
-            $("marqqo-ad-pct").textContent = "100%";
-            $("marqqo-ad-status").textContent = "Unlocked!";
-            setTimeout(() => finish(true), 260);
+            if (watchedMs >= REQUIRED_MS - 400) {
+              triggerUnlockCelebration();
+            } else {
+              // Video shorter than 60s -> seamlessly chain next MARQQO video!
+              playNextVideo(false);
+            }
           }
         },
         onError: () => {
-          clearInterval(timer);
-          clearInterval(stallTimer);
-          try { if (player && player.destroy) player.destroy(); } catch {}
           if (!useFallbackId) {
-            startPlayer(pickFallback());
+            triedPlaylist = true;
+            playNextVideo(true);
           } else {
-            finish(false);
+            playNextVideo(true);
           }
         }
       }
@@ -2846,7 +3412,7 @@ window.MarqqoAd = (function () {
       cfg.playerVars.list = UPLOADS_PLAYLIST_ID;
     }
 
-    const stage = document.querySelector("#marqqo-ad-overlay .mq-stage");
+    const stage = $("marqqo-stage");
     let el = $("marqqo-yt-player");
     if (!el && stage) {
       el = document.createElement("div");
@@ -2858,8 +3424,20 @@ window.MarqqoAd = (function () {
 
   function show(onReward, onCancel) {
     rewarded = false;
+    watchedMs = 0;
+    videoIndex = 1;
+    swapCount = 0;
+    failedInRow = 0;
+    triedPlaylist = false;
+    usedFallbackIds = [];
     onRewardCb = onReward || null;
     onCancelCb = onCancel || null;
+
+    $("marqqo-unlock-burst").classList.remove("is-show");
+    $("marqqo-confirm-box").classList.remove("is-open");
+    $("marqqo-ad-sub").textContent = "Watch 60s of MARQQO videos to unlock this chapter PDF";
+    updateHUD("Loading video...");
+
     document.body.style.overflow = "hidden";
     $("marqqo-ad-overlay").classList.add("is-open");
     loadYouTubeAPI(() => startPlayer(null));
@@ -2875,6 +3453,8 @@ window.MarqqoAd = (function () {
   });
 
   $("marqqo-ad-close").addEventListener("click", () => {
+    const rem = Math.max(0, Math.ceil((REQUIRED_MS - watchedMs) / 1000));
+    $("marqqo-confirm-msg").textContent = `Only ${rem}s remaining — keep watching MARQQO videos to unlock PDF download for this chapter.`;
     $("marqqo-confirm-box").classList.add("is-open");
   });
   $("marqqo-confirm-stay").addEventListener("click", () => {
@@ -2891,7 +3471,7 @@ window.MarqqoAd = (function () {
     } catch {}
   });
 
-  return { show, close: () => finish(false) };
+  return { show, close: () => finish(false), REQUIRED_SECONDS };
 })();
 </script>
 
