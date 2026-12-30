@@ -766,18 +766,22 @@
       @page {
         size: A4 portrait;
         margin: 12mm 14mm 16mm 14mm;
+        background: #FFFFFF;
         @bottom-left {
           content: "Prep12 · Class 12 Assam Notes";
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
           font-size: 8pt;
           font-weight: 600;
           color: #222222;
+          background: #FFFFFF;
           border-top: 0.75pt solid #222222;
           padding-top: 2.5mm;
+          padding-left: 2mm;
           vertical-align: top;
         }
         @bottom-center {
           content: "";
+          background: #FFFFFF;
           border-top: 0.75pt solid #222222;
           padding-top: 2.5mm;
           vertical-align: top;
@@ -788,8 +792,10 @@
           font-size: 8pt;
           font-weight: 600;
           color: #444444;
+          background: #FFFFFF;
           border-top: 0.75pt solid #222222;
           padding-top: 2.5mm;
+          padding-right: 2mm;
           vertical-align: top;
         }
       }
@@ -801,7 +807,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .no-print, .liquid-backdrop, header, #settingsBackdrop, #settingsPanel, #modalOverlay, #toastContainer, .print-footer {
+      .no-print, .liquid-backdrop, header, #settingsBackdrop, #settingsPanel, #modalOverlay, #toastContainer, .print-footer, .sr-only, .hidden {
         display: none !important;
       }
 
@@ -810,14 +816,15 @@
         display: table !important;
         width: 100% !important;
         border-collapse: collapse !important;
+        background: #FFFFFF !important;
       }
       .print-thead { display: table-header-group !important; }
       .print-tfoot { display: table-footer-group !important; }
       .print-tbody { display: table-row-group !important; }
       .print-tr { display: table-row !important; }
       .print-td { display: table-cell !important; vertical-align: top !important; padding: 0 !important; }
-      .print-header-space { height: 16mm !important; }
-      .print-footer-space { height: 4mm !important; }
+      .print-header-space { height: 15mm !important; }
+      .print-footer-space { height: 6mm !important; }
 
       .print-header {
         display: flex !important;
@@ -829,29 +836,11 @@
         align-items: center;
         justify-content: space-between;
         border-bottom: 0.75pt solid #222222;
-        padding-bottom: 2mm;
-        background: #FFFFFF;
-        color: #111111;
+        padding: 0 2mm 2mm 2mm;
+        background: #FFFFFF !important;
+        color: #111111 !important;
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         font-size: 8.5pt;
-        z-index: 9999;
-      }
-
-      .print-footer {
-        display: flex !important;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 10mm;
-        align-items: center;
-        justify-content: space-between;
-        border-top: 0.75pt solid #222222;
-        padding-top: 2mm;
-        background: #FFFFFF;
-        color: #222222;
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-        font-size: 8pt;
         z-index: 9999;
       }
 
@@ -864,12 +853,17 @@
         color: #111111;
       }
 
-      main {
-        padding: 0 !important;
+      main, body.p12-entered main {
+        padding: 0 2mm !important;
         margin: 0 !important;
         max-width: 100% !important;
         position: relative;
         z-index: 1;
+        background: transparent !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
       }
       .a4-sheet {
         max-width: 100% !important;
@@ -878,7 +872,8 @@
         border-radius: 0 !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
-        padding: 0 !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 2mm 2mm 4mm 2mm !important;
       }
       .sci-p, .sci-bullet, .note-a p {
         orphans: 3;

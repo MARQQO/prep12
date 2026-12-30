@@ -1,5 +1,5 @@
 /* Prep12 Service Worker — offline support with fresh-first HTML updates */
-const CACHE_NAME = 'prep12-cache-2026-12-30-v4';
+const CACHE_NAME = 'prep12-cache-2026-12-30-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
